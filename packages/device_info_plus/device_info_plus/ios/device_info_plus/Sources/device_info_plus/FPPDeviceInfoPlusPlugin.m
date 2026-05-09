@@ -31,9 +31,12 @@
       isiOSAppOnMac = [NSNumber numberWithBool:[info isiOSAppOnMac]];
     }
     NSNumber *isiOSAppOnVision = [NSNumber numberWithBool:NO];
+#if __IPHONE_OS_VERSION_MAX_ALLOWED >= 260100
+    // isiOSAppOnVision requires iOS 26.1 SDK; guard so older SDKs compile
     if (@available(iOS 26.1, *)) {
       isiOSAppOnVision = [NSNumber numberWithBool:[info isiOSAppOnVision]];
     }
+#endif
     NSError *error = nil;
     NSDictionary *fsAttributes = [[NSFileManager defaultManager] attributesOfFileSystemForPath:NSHomeDirectory() error:&error];
     NSNumber *freeSize = [NSNumber numberWithInt:-1];
